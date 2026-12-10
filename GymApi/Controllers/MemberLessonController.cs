@@ -51,5 +51,35 @@ namespace GymApi.Controllers
                 return StatusCode(500, new { message = "Hiba történt", result = (object?)null });
             }
         }
+        [HttpDelete("removeLesson")]
+        public async Task<IActionResult> RemoveLesson([FromBody] DeleteLessonDTO dto)
+        {
+            try
+            {
+                var member = await _context.Members.FindAsync(dto.Id);
+                var lesson = await _context.Lessons.FindAsync(dto.Id);
+
+                if (member == null || lesson == null)
+                {
+                    return StatusCode(404, new { message = "Tag vagy az óra nem található", result = (object?)null });
+                }
+
+                var existing = await _context.MemberLessons.FindAsync(dto.Id, dto.Id);
+                if (existing == null)
+                {
+                    return StatusCode(404, new { message = "A kapcsolat nem található", result = (object?)null });
+                }
+
+                _context.MemberLessons.Remove(existing);
+                await _context.SaveChangesAsync();
+
+                return StatusCode(200, new { message = "Sikeres törlés", result = dto });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return StatusCode(500, new { message = "Hiba történt", result = (object?)null });
+            }
+        }
     }
 }
