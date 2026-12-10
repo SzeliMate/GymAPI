@@ -102,12 +102,46 @@ namespace GymApi.Controllers
                     Lessons = m.MemberLessons.Select(ml => ml.Lesson!).ToList()
                 }).ToList();
 
-                return StatusCode(200 ,new { message = "Sikeres lekérdezés.", result });
+                return StatusCode(200 ,new { message = "Sikeres lekérdezés", result });
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return StatusCode(500, new { message = "Hiba történt a lekérdezés során.", result = (object?)null });
+                return StatusCode(500, new { message = "Hiba történt", result = (object?)null });
+            }
+        }
+        [HttpGet("memberAndLessons")]
+        public async Task<IActionResult> GetMemberAndLessons([FromQuery] GetMemberById dto)
+        {
+            try
+            {
+                var member = await _context.Members
+                    .Include(m => m.MemberLessons)
+                    .ThenInclude(ml => ml.Lesson)
+                    .FirstOrDefaultAsync(m => m.Id == dto.Id);
+
+                if (member == null)
+                {
+                    return NotFound(new { message = "A tag nem található", result = (object?)null });
+                }
+
+                var result = new MemberWithLessonsDTO
+                {
+                    Id = member.Id,
+                    Name = member.Name,
+                    Email = member.Email,
+                    City = member.City,
+                    BirthYear = member.BirthYear,
+                    RegTime = member.RegTime,
+                    Lessons = member.MemberLessons.Select(ml => ml.Lesson!).ToList()
+                };
+
+                return StatusCode(200, new { message = "Sikeres lekérdezés", result });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return StatusCode(500, new { message = "Hiba történt", result = (object?)null });
             }
         }
     }
