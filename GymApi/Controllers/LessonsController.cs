@@ -1,5 +1,6 @@
 ﻿using GymApi.Data;
 using GymApi.Models;
+using GymApi.Models.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -75,12 +76,12 @@ namespace GymApi.Controllers
             }
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetLesson(Guid id)
+        [HttpGet("{Id}")]
+        public async Task<IActionResult> GetLesson([FromRoute] GetLessonById dto)
         {
             try
             {
-                var lesson = await _context.Lessons.FindAsync(id);
+                var lesson = await _context.Lessons.FindAsync(dto.Id);
 
                 if (lesson == null)
                 {
@@ -96,7 +97,7 @@ namespace GymApi.Controllers
             }
         }
         [HttpPut("update")]
-        public async Task<IActionResult> UpdateLesson([FromQuery] Guid id, [FromBody] CreateLessonDTO dto)
+        public async Task<IActionResult> UpdateLesson([FromQuery] Guid id, [FromBody] UpdateLessonDTO dto)
         {
             try
             {
@@ -124,21 +125,21 @@ namespace GymApi.Controllers
 
                 await _context.SaveChangesAsync();
 
-                return Ok(new { message = "Az óra sikeresen módosítva.", result = lesson });
+                return StatusCode(200, new { message = "Az óra sikeresen módosítva.", result = lesson });
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return StatusCode(500, new { message = "Hiba történt a módosítás során.", result = (object?)null });
+                return StatusCode(500, new { message = "Hiba történt", result = (object?)null });
             }
         }
 
         [HttpDelete("deleteLesson")]
-        public async Task<IActionResult> DeleteLesson([FromQuery] Guid id)
+        public async Task<IActionResult> DeleteLesson([FromQuery] DeleteLessonDTO dto)
         {
             try
             {
-                var lesson = await _context.Lessons.FindAsync(id);
+                var lesson = await _context.Lessons.FindAsync(dto.Id);
                 if (lesson == null)
                 {
                     return StatusCode(404, new { message = "Az óra nem található.", result = (object?)null });
