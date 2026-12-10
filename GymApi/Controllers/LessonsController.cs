@@ -23,13 +23,13 @@ namespace GymApi.Controllers
             {
                 if (dto == null || string.IsNullOrWhiteSpace(dto.Name) || string.IsNullOrWhiteSpace(dto.Trainer))
                 {
-                    return BadRequest(new { message = "Minden mező kitöltése kötelező.", result = (object?)null });
+                    return StatusCode(400, new { message = "Minden mező kitöltése kötelező.", result = (object?)null });
                 }
 
                 bool exists = await _context.Lessons.AnyAsync(l => l.Name == dto.Name && l.Trainer == dto.Trainer);
                 if (exists)
                 {
-                    return Conflict(new { message = "Ez az óra már létezik.", result = (object?)null });
+                    return StatusCode(409, new { message = "Ez az óra már létezik.", result = (object?)null });
                 }
 
                 var newLesson = new Lessons
@@ -63,7 +63,7 @@ namespace GymApi.Controllers
 
                 if (lessons.Count == 0)
                 {
-                    return NotFound(new { message = "Nem találhatók órák.", result = lessons });
+                    return StatusCode(404,new { message = "Nem találhatók órák.", result = lessons });
                 }
 
                 return Ok(new { message = "Sikeres lekérdezés.", result = lessons });
@@ -84,10 +84,10 @@ namespace GymApi.Controllers
 
                 if (lesson == null)
                 {
-                    return NotFound(new { message = "Az óra nem található.", result = (object?)null });
+                    return StatusCode(404, new { message = "Az óra nem található.", result = (object?)null });
                 }
 
-                return Ok(new { message = "Sikeres lekérdezés.", result = lesson });
+                return StatusCode(200, new { message = "Sikeres lekérdezés.", result = lesson });
             }
             catch (Exception ex)
             {
@@ -141,18 +141,18 @@ namespace GymApi.Controllers
                 var lesson = await _context.Lessons.FindAsync(id);
                 if (lesson == null)
                 {
-                    return NotFound(new { message = "Az óra nem található.", result = (object?)null });
+                    return StatusCode(404, new { message = "Az óra nem található.", result = (object?)null });
                 }
 
                 _context.Lessons.Remove(lesson);
                 await _context.SaveChangesAsync();
 
-                return Ok(new { message = "Az óra sikeresen törölve.", result = lesson });
+                return StatusCode(200, new { message = "Az óra sikeresen törölve.", result = lesson });
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return StatusCode(500, new { message = "Hiba történt a törlés során.", result = (object?)null });
+                return StatusCode(500, new { message = "Hiba történt", result = (object?)null });
             }
         }
     }
