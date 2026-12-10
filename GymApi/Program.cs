@@ -18,7 +18,7 @@ namespace GymApi
             builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
             {
                 options.InvalidModelStateResponseFactory = context =>
-                    new BadRequestObjectResult(new { message = "Hibás kérés.", result = (object?)null });
+                    new BadRequestObjectResult(new { message = "Hibás kérés", result = (object?)null });
             });
             builder.Services.AddOpenApi();
 

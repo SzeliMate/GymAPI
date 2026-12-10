@@ -24,13 +24,13 @@ namespace GymApi.Controllers
             {
                 if (dto == null || string.IsNullOrWhiteSpace(dto.Name) || string.IsNullOrWhiteSpace(dto.Trainer))
                 {
-                    return StatusCode(400, new { message = "Minden mező kitöltése kötelező.", result = (object?)null });
+                    return StatusCode(400, new { message = "Minden mező kitöltése kötelező", result = (object?)null });
                 }
 
                 bool exists = await _context.Lessons.AnyAsync(l => l.Name == dto.Name && l.Trainer == dto.Trainer);
                 if (exists)
                 {
-                    return StatusCode(409, new { message = "Ez az óra már létezik.", result = (object?)null });
+                    return StatusCode(409, new { message = "Ez az óra már létezik", result = (object?)null });
                 }
 
                 var newLesson = new Lessons
@@ -46,12 +46,12 @@ namespace GymApi.Controllers
                 _context.Lessons.Add(newLesson);
                 await _context.SaveChangesAsync();
 
-                return StatusCode(201, new { message = "Az óra sikeresen létrehozva.", result = newLesson });
+                return StatusCode(201, new { message = "Az óra sikeresen létrehozva", result = newLesson });
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return StatusCode(500, new { message = "Hiba történt a mentés során.", result = (object?)null });
+                return StatusCode(500, new { message = "Hiba történt a mentés során", result = (object?)null });
             }
         }
 
@@ -64,15 +64,15 @@ namespace GymApi.Controllers
 
                 if (lessons.Count == 0)
                 {
-                    return StatusCode(404,new { message = "Nem találhatók órák.", result = lessons });
+                    return StatusCode(404,new { message = "Nem találhatók órák", result = lessons });
                 }
 
-                return Ok(new { message = "Sikeres lekérdezés.", result = lessons });
+                return Ok(new { message = "Sikeres lekérdezés", result = lessons });
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return StatusCode(500, new { message = "Hiba történt a lekérdezés során.", result = (object?)null });
+                return StatusCode(500, new { message = "Hiba történt", result = (object?)null });
             }
         }
 
@@ -85,15 +85,15 @@ namespace GymApi.Controllers
 
                 if (lesson == null)
                 {
-                    return StatusCode(404, new { message = "Az óra nem található.", result = (object?)null });
+                    return StatusCode(404, new { message = "Az óra nem található", result = (object?)null });
                 }
 
-                return StatusCode(200, new { message = "Sikeres lekérdezés.", result = lesson });
+                return StatusCode(200, new { message = "Sikeres lekérdezés", result = lesson });
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                return StatusCode(500, new { message = "Hiba történt a lekérdezés során.", result = (object?)null });
+                return StatusCode(500, new { message = "Hiba történt", result = (object?)null });
             }
         }
         [HttpPut("update")]
@@ -103,19 +103,19 @@ namespace GymApi.Controllers
             {
                 if (dto == null || string.IsNullOrWhiteSpace(dto.Name) || string.IsNullOrWhiteSpace(dto.Trainer))
                 {
-                    return BadRequest(new { message = "Minden mező kitöltése kötelező.", result = (object?)null });
+                    return BadRequest(new { message = "Minden mező kitöltése kötelező", result = (object?)null });
                 }
 
                 var lesson = await _context.Lessons.FindAsync(id);
                 if (lesson == null)
                 {
-                    return NotFound(new { message = "Az óra nem található.", result = (object?)null });
+                    return NotFound(new { message = "Az óra nem található", result = (object?)null });
                 }
 
                 bool exists = await _context.Lessons.AnyAsync(l => l.Id != id && l.Name == dto.Name && l.Trainer == dto.Trainer);
                 if (exists)
                 {
-                    return Conflict(new { message = "Ez az óra már létezik.", result = (object?)null });
+                    return Conflict(new { message = "Ez az óra már létezik", result = (object?)null });
                 }
 
                 lesson.Name = dto.Name;
@@ -125,7 +125,7 @@ namespace GymApi.Controllers
 
                 await _context.SaveChangesAsync();
 
-                return StatusCode(200, new { message = "Az óra sikeresen módosítva.", result = lesson });
+                return StatusCode(200, new { message = "Az óra sikeresen módosítva", result = lesson });
             }
             catch (Exception ex)
             {
@@ -142,13 +142,13 @@ namespace GymApi.Controllers
                 var lesson = await _context.Lessons.FindAsync(dto.Id);
                 if (lesson == null)
                 {
-                    return StatusCode(404, new { message = "Az óra nem található.", result = (object?)null });
+                    return StatusCode(404, new { message = "Az óra nem található", result = (object?)null });
                 }
 
                 _context.Lessons.Remove(lesson);
                 await _context.SaveChangesAsync();
 
-                return StatusCode(200, new { message = "Az óra sikeresen törölve.", result = lesson });
+                return StatusCode(200, new { message = "Az óra sikeresen törölve", result = lesson });
             }
             catch (Exception ex)
             {
