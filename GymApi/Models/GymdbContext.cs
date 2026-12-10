@@ -15,6 +15,8 @@ namespace GymApi.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<MemberLesson>().ToTable("memberlesson");
+
             modelBuilder.Entity<MemberLesson>()
                 .HasKey(ml => new { ml.MemberId, ml.LessonId });
 
@@ -25,8 +27,7 @@ namespace GymApi.Data
 
             modelBuilder.Entity<MemberLesson>()
                 .HasOne(ml => ml.Lesson)
-                .WithMany()
-                .HasForeignKey(ml => ml.LessonId);
+                .WithMany();
         }
     }
 }

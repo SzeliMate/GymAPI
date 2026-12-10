@@ -110,7 +110,7 @@ namespace GymApi.Controllers
                 return StatusCode(500, new { message = "Hiba történt", result = (object?)null });
             }
         }
-        [HttpGet("memberAndLessons")]
+        [HttpGet("memberAndLessonsById")]
         public async Task<IActionResult> GetMemberAndLessons([FromQuery] GetMemberById dto)
         {
             try
@@ -122,7 +122,7 @@ namespace GymApi.Controllers
 
                 if (member == null)
                 {
-                    return NotFound(new { message = "A tag nem található", result = (object?)null });
+                    return StatusCode(404, new { message = "A tag nem található", result = (object?)null });
                 }
 
                 var result = new MemberWithLessonsDTO
