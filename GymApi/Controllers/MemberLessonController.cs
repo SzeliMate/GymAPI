@@ -27,7 +27,7 @@ namespace GymApi.Controllers
 
                 if (member == null || lesson == null)
                 {
-                    return StatusCode(404,new{ message = "Tag vagy az óra nem található", result = (object?)null });
+                    return StatusCode(404, new { message = "Tag vagy az óra nem található", result = (object?)null });
                 }
 
                 var existing = await _context.MemberLessons.FindAsync(dto.MemberId, dto.LessonId);
@@ -79,6 +79,35 @@ namespace GymApi.Controllers
             {
                 Console.WriteLine(ex);
                 return StatusCode(500, new { message = "Hiba történt", result = (object?)null });
+            }
+        }
+        [HttpGet("allMembersAllLessons")]
+        public async Task<IActionResult> GetAllMembersAndLessons()
+        {
+            try
+            {
+                var members = await _context.Members
+                    .Include(m => m.MemberLessons)
+                    .ThenInclude(ml => ml.Lesson)
+                    .ToListAsync();
+
+                var result = members.Select(m => new MemberWithLessonsDTO
+                {
+                    Id = m.Id,
+                    Name = m.Name,
+                    Email = m.Email,
+                    City = m.City,
+                    BirthYear = m.BirthYear,
+                    RegTime = m.RegTime,
+                    Lessons = m.MemberLessons.Select(ml => ml.Lesson!).ToList()
+                }).ToList();
+
+                return StatusCode(200 ,new { message = "Sikeres lekérdezés.", result });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return StatusCode(500, new { message = "Hiba történt a lekérdezés során.", result = (object?)null });
             }
         }
     }
