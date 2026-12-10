@@ -40,7 +40,7 @@ namespace GymApi.Controllers
                     Trainer = dto.Trainer,
                     DurationMinutes = dto.DurationMinutes,
                     Level = dto.Level,
-                    RegTime = DateTime.UtcNow
+                    RegTime = DateTime.Now
                 };
 
                 _context.Lessons.Add(newLesson);
